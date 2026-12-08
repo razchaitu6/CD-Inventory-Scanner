@@ -10,7 +10,8 @@ object ExcelExporter {
         XSSFWorkbook().use { workbook ->
             val sheet = workbook.createSheet("CD Inventory")
             val headers = listOf("CD No.", "CD Title", "Content Details", "Category", "Remarks", "Created")
-            headers.forEachIndexed { i, value -> sheet.createRow(0).createCell(i).setCellValue(value) }
+            val header = sheet.createRow(0)
+            headers.forEachIndexed { i, value -> header.createCell(i).setCellValue(value) }
             records.forEachIndexed { index, record ->
                 val row = sheet.createRow(index + 1)
                 val values = listOf(record.cdNumber, record.title, record.contentDetails, record.category, record.remarks, record.createdAt.toString())
